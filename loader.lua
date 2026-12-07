@@ -3,7 +3,7 @@ local LOADER = {
 	ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/981986010b220965205f1edd371a63c6e5ffc08f084c2a9417979e135b204c68/download",
 	Service    = "Kobura",
 	Identifier = "1237623",
-	Provider   = nil,
+	Provider   = "34466",
 
 	SdkUrl     = "https://jnkie.com/sdk/library.lua",
 	KeyFile    = "Kobura/key.txt",
@@ -31,7 +31,6 @@ local C = {
 	Good    = Color3.fromRGB(110, 214, 140),
 }
 local ICONS_URL = "https://raw.githubusercontent.com/SiriusSoftwareLtd/Rayfield/refs/heads/main/icons.lua"
-
 local TweenService     = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local RunService       = game:GetService("RunService")
@@ -304,7 +303,7 @@ local function setStatus(text, kind)
 	end)
 end
 
-local canGetLink = LOADER.Service ~= nil and LOADER.Identifier ~= nil and LOADER.Provider ~= nil
+local canGetLink = LOADER.Service ~= nil and LOADER.Identifier ~= nil
 local primaryW = canGetLink and 206 or (WIDTH - 48)
 local primary = new("TextButton", {
 	Text = "", AutoButtonColor = false, BackgroundColor3 = C.Accent, ClipsDescendants = true,
@@ -347,7 +346,7 @@ if canGetLink then
 	li.AnchorPoint = Vector2.new(0, 0.5); li.Position = UDim2.new(0, 16, 0.5, 0)
 	new("TextLabel", {
 		BackgroundTransparency = 1, Position = UDim2.fromOffset(40, 0), Size = UDim2.new(1, -44, 1, 0),
-		Text = "Obter key", TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = C.Text,
+		Text = "Copiar link", TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = C.Text,
 		Font = Enum.Font.GothamMedium, TextSize = 13, Parent = linkBtn,
 	})
 end
@@ -542,11 +541,15 @@ primary.MouseButton1Click:Connect(submit)
 keyBox.FocusLost:Connect(function(enterPressed) if enterPressed then submit() end end)
 
 if linkBtn then
+	local linkBusy = false
 	linkBtn.MouseButton1Click:Connect(function()
 		if not Junkie then setStatus("SDK da JNKIE ainda não carregou", "warn"); return end
+		if linkBusy then return end
+		linkBusy = true
 		setStatus("Gerando o link da key…")
 		task.spawn(function()
 			local ok, link, err = pcall(Junkie.get_key_link)
+			linkBusy = false
 			if not ok then setStatus("Erro: " .. tostring(link), "bad"); shake(); return end
 			if type(link) ~= "string" then setStatus("Sem link: " .. tostring(err), "bad"); shake(); return end
 			local copy = setclipboard or toclipboard
