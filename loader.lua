@@ -5,8 +5,9 @@ local LOADER = {
 			ScriptUrl = "https://api.jnkie.com/api/v1/luascripts/public/981986010b220965205f1edd371a63c6e5ffc08f084c2a9417979e135b204c68/download",
 		},
 		[189707] = {
-			Name      = "Desastres Naturais",
-			ScriptUrl = nil,
+			Name       = "Desastres Naturais",
+			Identifier = "49090",
+			ScriptUrl  = nil,
 		},
 	},
 	Service   = "Kobura",
@@ -492,7 +493,8 @@ task.spawn(function()
 	if ok and type(result) == "table" and type(result.check_key) == "function" then
 		Junkie = result
 		if LOADER.Service then Junkie.service = LOADER.Service end
-		if LOADER.Identifier then Junkie.identifier = LOADER.Identifier end
+		local identifier = GAME.Identifier or LOADER.Identifier
+		if identifier then Junkie.identifier = identifier end
 		if LOADER.Provider then Junkie.provider = LOADER.Provider end
 		setStatus("Pronto. Digite sua key e entre.")
 	else
