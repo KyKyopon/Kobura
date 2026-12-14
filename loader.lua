@@ -11,25 +11,29 @@ local LOADER = {
 		},
 		[131088854031226] = {
 			Name       = "Kasbah",
+			Service    = "Valorant",
 			Identifier = "49661",
-			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
+			ScriptUrl = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 		[108525579874146] = {
 			Name       = "Kasbah (Ascensão)",
+			Service    = "Valorant",
 			Identifier = "49661",
-			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
+			ScriptUrl ="https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 		[126053292546368] = {
 			Name       = "Kasbah (Lobby)",
+			Service    = "Valorant",
 			Identifier = "49661",
-			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
+			ScriptUrl ="https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 	},
 	Universes = {
 		[10768266283] = {
 			Name       = "Kasbah",
+			Service    = "Valorant",
 			Identifier = "49661",
-			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
+			ScriptUrl ="https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 	},
 	Service   = "Kobura",
@@ -514,7 +518,8 @@ task.spawn(function()
 	local ok, result = pcall(function() return loadstring(game:HttpGet(LOADER.SdkUrl))() end)
 	if ok and type(result) == "table" and type(result.check_key) == "function" then
 		Junkie = result
-		if LOADER.Service then Junkie.service = LOADER.Service end
+		local service = GAME.Service or LOADER.Service
+		if service then Junkie.service = service end
 		local identifier = GAME.Identifier or LOADER.Identifier
 		if identifier then Junkie.identifier = identifier end
 		if LOADER.Provider then Junkie.provider = LOADER.Provider end
