@@ -19,6 +19,11 @@ local LOADER = {
 			Identifier = "49661",
 			ScriptUrl  = nil,
 		},
+		[126053292546368] = {
+			Name       = "Kasbah (Lobby)",
+			Identifier = "49661",
+			ScriptUrl  = nil,
+		},
 	},
 	Universes = {
 		[10768266283] = {
