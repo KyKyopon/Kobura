@@ -7,29 +7,29 @@ local LOADER = {
 		[189707] = {
 			Name       = "Desastres Naturais",
 			Identifier = "49090",
-			ScriptUrl  = nil,
+			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/94db7ae138d22f3b71735705ca99891334b986225be39e153434f79e5b30bb3e/download",
 		},
 		[131088854031226] = {
 			Name       = "Kasbah",
 			Identifier = "49661",
-			ScriptUrl  = nil,
+			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 		[108525579874146] = {
 			Name       = "Kasbah (Ascensão)",
 			Identifier = "49661",
-			ScriptUrl  = nil,
+			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 		[126053292546368] = {
 			Name       = "Kasbah (Lobby)",
 			Identifier = "49661",
-			ScriptUrl  = nil,
+			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 	},
 	Universes = {
 		[10768266283] = {
 			Name       = "Kasbah",
 			Identifier = "49661",
-			ScriptUrl  = nil,
+			ScriptUrl  = "https://api.jnkie.com/api/v1/luascripts/public/b1344222c0f72a85d091ec06f728f0be776865d04fca55449811c7323a3833ef/download",
 		},
 	},
 	Service   = "Kobura",
